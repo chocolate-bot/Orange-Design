@@ -391,14 +391,6 @@ MIT License - 详见 [LICENSE](LICENSE)
 
 ---
 
-## 📮 联系方式
-
-- **项目主页**：https://github.com/your-username/Orange-Design
-- **问题反馈**：https://github.com/your-username/Orange-Design/issues
-- **讨论区**：https://github.com/your-username/Orange-Design/discussions
-
----
-
 ## 🎯 记忆锚点
 
 **核心记忆句**：
