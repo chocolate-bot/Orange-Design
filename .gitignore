@@ -1,0 +1,52 @@
+# Orange Design - .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 项目特定
+assets/images/*.jpg
+assets/images/*.png
+!assets/images/.gitkeep
+
+# 生成的报告
+output/
+*.md.backup
+
+# 临时文件
+*.tmp
+temp/

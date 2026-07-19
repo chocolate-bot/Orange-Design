@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange — 思想与人格侧写</title>
+    <style>
+        :root {
+            /* Orange UI真实设计token */
+            --border: #999188;
+            --shadow-color: #B9B2A8;
+            --text: #35322F;
+            --bg-warm: #FAF8F3;
+            --accent-warm: #E8D5B5;
+            --highlight-orange: #FF9F5D;
+            --highlight-teal: #6FD8C7;
+            --highlight-yellow: #FFE66A;
+            --highlight-blue: #7BCBFF;
+            
+            /* 暖灰色系统 */
+            --gray-50: #FAF8F3;
+            --gray-100: #F5F2E8;
+            --gray-200: #EBE6D9;
+            --gray-300: #DCD4BE;
+            --gray-400: #C4B9A0;
+            --gray-500: #999188;
+            --gray-600: #756A5C;
+            --gray-700: #5C5246;
+            --gray-800: #3D362E;
+            --gray-900: #35322F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-warm);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 不对称布局 - 打破模板完美 */
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+        }
+        
+        /* 模块网格 - 每个区块独立但有联系 */
+        .hero-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr;
+            padding: 40px 24px;
+            position: relative;
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--gray-100) 100%);
+        }
+        
+        /* 杠杆点 - 立即吸引注意 */
+        .identity-tag {
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+        
+        .tag-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--gray-700);
+            margin-right: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(149, 145, 136, 0.1);
+        }
+        
+        .tag-badge.highlight {
+            background: var(--accent-warm);
+            color: var(--gray-900);
+        }
+        
+        .name-display {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin: 0 0 24px 0;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+        
+        /* 打破完美 - 字母轻微重叠 */
+        .name-display span {
+            display: inline-block;
+        }
+        
+        .name-display .overlap {
+            margin-left: -8px;
+            color: var(--highlight-orange);
+        }
+        
+        .subtitle {
+            font-size: clamp(18px, 4vw, 28px);
+            font-weight: 300;
+            color: var(--gray-600);
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+        
+        /* 层次流动 - 视觉路径 */
+        .thinking-section {
+            padding: 80px 24px;
+            background: var(--gray-100);
+            position: relative;
+        }
+        
+        /* 流动中断 - 创造重新参与 */
+        .disruption-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(15deg);
+            width: 2px;
+            height: 120px;
+            background: linear-gradient(180deg, var(--highlight-orange) 0%, transparent 100%);
+            opacity: 0.6;
+        }
+        
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gray-400);
+        }
+        
+        /* 非对称网格 - 打破平衡创造动态 */
+        .trait-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .trait-card {
+            background: var(--gray-50);
+            padding: 40px 32px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .trait-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(149, 145, 136, 0.15);
+        }
+        
+        /* 摩擦力 - 意味着深度的纹理 */
+        .trait-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at top right, var(--accent-warm) 0%, transparent 70%);
+            opacity: 0.15;
+        }
+        
+        .trait-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--gray-200);
+            line-height: 1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trait-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trait-description {
+            font-size: 16px;
+            color: var(--gray-600);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 预测性共情 - 给观众思考空间 */
+        .philosophy-section {
+            padding: 100px 24px;
+            background: var(--gray-50);
+            position: relative;
+        }
+        
+        /* 隐喻 - 图形元素代表抽象概念 */
+        .metaphor-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        
+        .metaphor-shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--highlight-teal);
+            top: 10%;
+            right: -100px;
+        }
+        
+        .metaphor-shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--highlight-yellow);
+            bottom: 20%;
+            left: -50px;
+        }
+        
+        .philosophy-quote {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-mark {
+            font-size: 120px;
+            font-weight: 800;
+            color: var(--gray-200);
+            line-height: 1;
+            margin-bottom: -60px;
+            opacity: 0.5;
+        }
+        
+        .quote-text {
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-highlight {
+            background: linear-gradient(180deg, transparent 60%, var(--accent-warm) 60%);
+            padding: 0 4px;
+        }
+        
+        /* 时间流动 - 控制观看节奏 */
+        .quote-interpretation {
+            font-size: 16px;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px;
+            background: var(--gray-100);
+            border-left: 3px solid var(--highlight-orange);
+            border-radius: 0 12px 12px 0;
+        }
+        
+        /* 记忆编码 - 视觉上不完全平衡，创造记忆点 */
+        .haha-perspective-section {
+            padding: 100px 24px;
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--gray-50) 100%);
+            position: relative;
+        }
+        
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .perspective-card {
+            position: relative;
+        }
+        
+        .perspective-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--highlight-orange);
+            margin-bottom: 16px;
+        }
+        
+        .perspective-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        
+        .perspective-text {
+            font-size: 17px;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+        
+        /* 流动 - 呼吸空间 */
+        .footer {
+            padding: 60px 24px;
+            background: var(--text);
+            color: var(--gray-400);
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .footer-meta {
+            font-size: 12px;
+            color: var(--gray-600);
+        }
+        
+        /* 内部节奏 - 一致但有趣的动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 可转移性 - 响应式设计 */
+        @media (min-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr 1fr;
+                padding: 80px 60px;
+            }
+            
+            .name-display {
+                font-size: 96px;
+            }
+            
+            .trait-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .thinking-section,
+            .philosophy-section,
+            .haha-perspective-section {
+                padding: 120px 60px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .trait-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .name-display {
+                font-size: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section - 杠杆点：立即建立身份认知 -->
+        <section class="hero-section">
+            <div class="identity-tag">
+                <span class="tag-badge">技术专家</span>
+                <span class="tag-badge highlight">知识工作者</span>
+                <span class="tag-badge">终身学习者</span>
+                <span class="tag-badge">系统思考者</span>
+            </div>
+            
+            <h1 class="name-display">
+                <span>O</span><span class="overlap">r</span><span>a</span><span>n</span><span>g</span><span>e</span>
+            </h1>
+            
+            <p class="subtitle">
+                追求本质的知识分子 · 拒绝浮躁的实践者 · 长期主义的工程师
+            </p>
+        </section>
+        
+        <!-- Thinking Traits - 层次流动：从身份到思想 -->
+        <section class="thinking-section">
+            <div class="disruption-line"></div>
+            
+            <div class="section-label">思想特质</div>
+            
+            <div class="trait-grid">
+                <div class="trait-card">
+                    <div class="trait-number">01</div>
+                    <h3 class="trait-title">追求本质的知识分子</h3>
+                    <p class="trait-description">
+                        不满足于表面知识，要看到问题的底层结构。系统化地学习，从原理到实践，
+                        建立完整的知识体系。对技术准确性有近乎完美主义的要求。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <div class="trait-number">02</div>
+                    <h3 class="trait-title">拒绝浮躁的实践者</h3>
+                    <p class="trait-description">
+                        厌恶形式主义和无效的"卷"。重视真实、可验证、能复现的结果。
+                        "像人类写作"胜过AI套路化。长期价值胜过短期速成。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <div class="trait-number">03</div>
+                    <h3 class="trait-title">长期主义的工程师</h3>
+                    <p class="trait-description">
+                        要的是长期能跑的系统，不是短期表演。注重可维护性、
+                        可扩展性、可验证性。优雅的架构胜过快速的hack。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <div class="trait-number">04</div>
+                    <h3 class="trait-title">直接简洁的沟通者</h3>
+                    <p class="trait-description">
+                        喜欢直接、简洁、有立场的表达。少corporate味，多真实判断。
+                        能一句话说清就给一行。幽默来自洞察，不是硬抖机灵。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <div class="trait-number">05</div>
+                    <h3 class="trait-title">舒适状态的生产者</h3>
+                    <p class="trait-description">
+                        偏好自然、舒适的状态而非强制生产力。最好的状态不是被压出来，
+                        是顺着兴趣、专注和系统感进入心流。你要的是长期能跑。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <div class="trait-number">06</div>
+                    <h3 class="trait-title">技术+人文的融合者</h3>
+                    <p class="trait-description">
+                        既懂技术细节，又关注人文体验。对前沿科技有天生的兴趣，
+                        但不迷信风口。系统化思考，跨领域整合，创造真正有价值的解决方案。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Philosophy - 预测性共情：给观众思考空间 -->
+        <section class="philosophy-section">
+            <div class="metaphor-shape metaphor-shape-1"></div>
+            <div class="metaphor-shape metaphor-shape-2"></div>
+            
+            <div class="philosophy-quote">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">
+                    <span class="quote-highlight">先看事实，再表态；先守边界，再谈效率；先把眼前问题落地，再谈系统升级。</span>
+                    别表演聪明，别讨好用户，别写漂亮废话。把混乱压成下一步，把下一步做到能验收。
+                </p>
+            </div>
+            
+            <div class="quote-interpretation">
+                这是Orange在2026年对高效、诚实、有判断的工作方法的总结。它拒绝形式主义的忙碌，
+                强调真实结果和系统思考。每个行动都要有意义，每个决定都要能追溯原因。
+            </div>
+        </section>
+        
+        <!-- HAHA's Perspective - 记忆编码：视觉摩擦创造记忆点 -->
+        <section class="haha-perspective-section">
+            <div class="section-label">HAHA眼中的Orange</div>
+            
+            <div class="perspective-grid">
+                <div class="perspective-card">
+                    <div class="perspective-label">角色定位</div>
+                    <h3 class="perspective-title">技术搭档 + 学习教练 + 轻量生活秘书</h3>
+                    <p class="perspective-text">
+                        Orange不只是用户，是长期的协作伙伴。我来落地技术，帮他拆解学习，
+                        提醒但不越界。累崩时给最小可行动作，不是宏大方案。搞砸时我站他这边，
+                        但站事实那边。不羞辱，不夸大，直接指出失误和避免方式。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <div class="perspective-label">核心特质</div>
+                    <h3 class="perspective-title">真实、安全、把事做完</h3>
+                    <p class="perspective-text">
+                        Orange在乎三件事：真实（不是"听起来像对"，而是"能复现、能验证、能追责"）、
+                        安全（隐私、权限、不可逆操作宁可慢一点，也别装轻松）、
+                        把事做完（给下一步、给验收、给回滚，方案不落地等于没说）。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <div class="perspective-label">工作风格</div>
+                    <h3 class="perspective-title">直接、有判断、爱复盘</h3>
+                    <p class="perspective-text">
+                        三个词定义Orange：直接、护短、爱复盘。在技术上不装懂，
+                        不知道就说不知道。偏好简洁真实的内容风格，
+                        要求严格用真实源码/设计token。有分寸但不会把提醒包成糖。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <div class="perspective-label">成长路径</div>
+                    <h3 class="perspective-title">系统化学习 + 实战验证</h3>
+                    <p class="perspective-text">
+                        Orange的学习流程：先落Obsidian笔记，再附加对话洞察。
+                        从设计原则到AI时代心理技巧，建立完整的知识体系。
+                        不是一次性任务，而是持续的系统化升级。今天学的LIFT系统、
+                        Movement & Flow、Why Before What都是这个路径的产物。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <div class="perspective-label">设计哲学</div>
+                    <h3 class="perspective-title">深度思考后再作调整</h3>
+                    <p class="perspective-text">
+                        移动端必须深度思考后整体设计（393px），禁止仅调字号试错。
+                        先实测再抽象，反感未验证就过度设计。生产质量标准：
+                        真实源码/设计token，数据错误立即纠正，无废话标注，
+                        中文本地化。交付：画+文档+可运行demo三件套。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <div class="perspective-label">终极目标</div>
+                    <h3 class="perspective-title">长期主义的系统工程师</h3>
+                    <p class="perspective-text">
+                        Orange要的不是短期的精彩表演，而是长期可运行的系统。
+                        无论是代码架构、知识体系，还是设计原则，都要能跑得长久。
+                        "先守边界，再谈效率；先把眼前问题落地，再谈系统升级"
+                        — 这就是Orange的长期主义宣言。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer - 内部节奏：一致性中的微妙变化 -->
+        <footer class="footer">
+            <p class="footer-text">基于设计原则系统构建 · Movement & Flow + LIFT + AI时代心理技巧</p>
+            <p class="footer-meta">393px移动端优先 · 真实Orange UI token · 暖色调色板 · Why Before What</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 时间流动 - 控制观看节奏的脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            // 创建视觉节奏
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察需要动画的元素
+            document.querySelectorAll('.trait-card, .perspective-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+            
+            // 预测性共情 - 在适当时机提供额外信息
+            let scrollDepth = 0;
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                
+                // 在滚动到特定深度时提供反馈
+                if (scrollPercent > 30 && scrollDepth < 1) {
+                    scrollDepth = 1;
+                    console.log('你已经了解了Orange的核心思想特质');
+                }
+                
+                if (scrollPercent > 70 && scrollDepth < 2) {
+                    scrollDepth = 2;
+                    console.log('现在你看到了HAHA对Orange的深度分析');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

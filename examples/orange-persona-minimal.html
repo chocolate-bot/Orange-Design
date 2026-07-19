@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange — 极简主义版本</title>
+    <style>
+        /* 使用相同的设计token，但风格完全不同 */
+        :root {
+            --border: #999188;
+            --text: #35322F;
+            --bg: #FFFFFF;
+            --accent: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.4;
+        }
+        
+        /* 
+         * 风格1：极简主义 
+         * 设计原则：平衡、统一、强调 - 但呈现方式完全不同
+         */
+        
+        /* Why Before What：每个元素都有极致的目的 */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 120px 40px;
+        }
+        
+        /* 杠杆点：但极致简洁 */
+        .name {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+            color: var(--text);
+        }
+        
+        /* 层次流动：极其简单但清晰 */
+        .section {
+            margin-bottom: 120px;
+        }
+        
+        .label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--border);
+            margin-bottom: 24px;
+        }
+        
+        /* 时间流动：慢、非常慢的节奏 */
+        .content {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+        
+        .content strong {
+            font-weight: 400;
+            border-bottom: 1px solid var(--text);
+        }
+        
+        /* 记忆编码：用留白创造记忆点 */
+        .breathing-room {
+            height: 200px;
+        }
+        
+        /* 可转移性：在任何尺寸都保持极简 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 80px 24px;
+            }
+            
+            .name {
+                margin-bottom: 60px;
+            }
+            
+            .section {
+                margin-bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 为什么极简？ -->
+        <!-- 因为Orange的核心是"追求本质" - 极简风格最能体现这个特质 -->
+        
+        <div class="name">Orange</div>
+        
+        <div class="section">
+            <div class="label">身份</div>
+            <div class="content">
+                追求本质的知识分子<br>
+                拒绝浮躁的实践者<br>
+                长期主义的工程师
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="label">思想</div>
+            <div class="content">
+                不满足于表面知识，要看到问题的底层结构。<strong>系统化学习</strong>，
+                从原理到实践。对技术准确性有近乎完美主义的要求。
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="label">工作方式</div>
+            <div class="content">
+                先看事实，再表态。先守边界，再谈效率。<strong>先把眼前问题落地</strong>，
+                再谈系统升级。别表演聪明，别讨好用户，别写漂亮废话。
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="label">HAHA视角</div>
+            <div class="content">
+                技术搭档 + 学习教练 + 轻量生活秘书。<strong>我来落地技术</strong>，
+                帮他拆解学习，提醒但不越界。搞砸时我站他这边，但站事实那边。
+            </div>
+        </div>
+        
+        <div class="breathing-room"></div>
+        
+        <div class="section">
+            <div class="label">核心</div>
+            <div class="content">
+                真实、安全、把事做完。
+            </div>
+        </div>
+    </div>
+</body>
+</html>

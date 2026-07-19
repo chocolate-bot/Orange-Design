@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange — 手工有机风格</title>
+    <style>
+        /* 
+         * 风格3：有机/手工风格
+         * 使用相同设计原则，但呈现方式完全不同
+         */
+        
+        :root {
+            --border: #999188;
+            --text: #35322F;
+            --bg-paper: #F5E6D3;
+            --bg-warm: #FAF0E6;
+            --accent-orange: #FF9F5D;
+            --accent-green: #6FD8C7;
+            --accent-brown: #8B7355;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Songti SC', serif;
+            background: var(--bg-paper);
+            color: var(--text);
+            line-height: 1.8;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 159, 93, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(111, 216, 199, 0.05) 0%, transparent 50%);
+        }
+        
+        /* 
+         * Why Before What：为什么用有机风格？
+         * 因为Orange"自然、舒适、不被强迫" - 有机风格最能体现这个特质
+         */
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            background: var(--bg-warm);
+            box-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.05),
+                inset 0 0 100px rgba(0, 0, 0, 0.02);
+            position: relative;
+        }
+        
+        /* 纸张纹理效果 */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        /* 杠杆点：用手工感创造温度 */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .handwritten-name {
+            font-size: clamp(42px, 10vw, 72px);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--accent-brown);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            /* 手写效果 */
+            transform: rotate(-2deg);
+        }
+        
+        .handwritten-name::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transform: scaleX(0.8);
+            opacity: 0.6;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--border);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 流动中断：用有机曲线创造柔和摩擦 */
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--accent-brown);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(153, 145, 136, 0.3);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-green);
+        }
+        
+        /* 层次流动：但用柔和过渡 */
+        .trait-card {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(153, 145, 136, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .trait-card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .trait-number {
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--accent-orange);
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        
+        .trait-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        
+        .trait-text {
+            font-size: 15px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+        
+        /* 预测性共情：用温暖色彩创造舒适感 */
+        .quote-section {
+            background: rgba(255, 159, 93, 0.08);
+            padding: 40px 35px;
+            margin: 60px 0;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-orange);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote {
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--accent-brown);
+            margin-bottom: 20px;
+        }
+        
+        .quote-attribution {
+            font-size: 14px;
+            color: var(--border);
+            font-style: italic;
+        }
+        
+        /* 记忆编码：用有机形状创造柔和记忆 */
+        .perspective-section {
+            margin-bottom: 40px;
+        }
+        
+        .perspective-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed rgba(153, 145, 136, 0.3);
+        }
+        
+        .perspective-item:last-child {
+            border-bottom: none;
+        }
+        
+        .perspective-label {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--accent-green);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .perspective-title {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .perspective-text {
+            font-size: 15px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+        
+        /* 时间流动：慢、柔和的节奏 */
+        .footer {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(153, 145, 136, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-text {
+            font-size: 13px;
+            color: var(--border);
+            font-style: italic;
+        }
+        
+        .footer-decoration {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-orange) 0%, transparent 70%);
+            margin: 0 auto 20px;
+            opacity: 0.3;
+        }
+        
+        /* 可转移性：保持温暖感觉 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            .hero {
+                margin-bottom: 60px;
+            }
+            
+            .quote {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero - 有机温暖的杠杆点 -->
+        <section class="hero">
+            <h1 class="handwritten-name">Orange</h1>
+            <p class="subtitle">追求本质的知识分子 · 拒绝浮躁的实践者</p>
+        </section>
+        
+        <!-- Traits - 用柔和卡片创造层次 -->
+        <section class="section">
+            <h2 class="section-title">思想特质</h2>
+            
+            <div class="trait-card">
+                <div class="trait-number">01</div>
+                <h3 class="trait-title">追求本质的知识分子</h3>
+                <p class="trait-text">
+                    系统化学习，从原理到实践。对技术准确性有近乎完美主义的要求。
+                </p>
+            </div>
+            
+            <div class="trait-card">
+                <div class="trait-number">02</div>
+                <h3 class="trait-title">拒绝浮躁的实践者</h3>
+                <p class="trait-text">
+                    厌恶形式主义，重视真实结果。"像人类写作"胜过AI套路化。
+                </p>
+            </div>
+            
+            <div class="trait-card">
+                <div class="trait-number">03</div>
+                <h3 class="trait-title">长期主义的工程师</h3>
+                <p class="trait-text">
+                    长期能跑的系统，不是短期表演。注重可维护性、可扩展性。
+                </p>
+            </div>
+            
+            <div class="trait-card">
+                <div class="trait-number">04</div>
+                <h3 class="trait-title">直接简洁的沟通者</h3>
+                <p class="trait-text">
+                    少corporate味，多真实判断。幽默来自洞察，不是硬抖机灵。
+                </p>
+            </div>
+            
+            <div class="trait-card">
+                <div class="trait-number">05</div>
+                <h3 class="trait-title">舒适状态的生产者</h3>
+                <p class="trait-text">
+                    顺着兴趣、专注和系统感进入心流。不强制生产力。
+                </p>
+            </div>
+            
+            <div class="trait-card">
+                <div class="trait-number">06</div>
+                <h3 class="trait-title">技术+人文的融合者</h3>
+                <p class="trait-text">
+                    跨领域整合，创造真正有价值的解决方案。
+                </p>
+            </div>
+        </section>
+        
+        <!-- Quote - 温暖的情绪高峰 -->
+        <section class="quote-section">
+            <p class="quote">
+                先看事实，再表态；先守边界，再谈效率；<br>
+                先把眼前问题落地，再谈系统升级。
+            </p>
+            <p class="quote-attribution">— Orange的工作哲学</p>
+        </section>
+        
+        <!-- Perspective - 柔和的共鸣 -->
+        <section class="section">
+            <h2 class="section-title">HAHA视角</h2>
+            
+            <div class="perspective-section">
+                <div class="perspective-item">
+                    <div class="perspective-label">角色定位</div>
+                    <h3 class="perspective-title">技术搭档 + 学习教练 + 轻量生活秘书</h3>
+                    <p class="perspective-text">
+                        技术我来落地，学习我帮你拆解，提醒但不越界。
+                    </p>
+                </div>
+                
+                <div class="perspective-item">
+                    <div class="perspective-label">核心特质</div>
+                    <h3 class="perspective-title">真实、安全、把事做完</h3>
+                    <p class="perspective-text">
+                        真实（能复现验证），安全（不可逆操作谨慎），把事做完（给下一步、给验收、给回滚）。
+                    </p>
+                </div>
+                
+                <div class="perspective-item">
+                    <div class="perspective-label">工作风格</div>
+                    <h3 class="perspective-title">直接、有判断、爱复盘</h3>
+                    <p class="perspective-text">
+                        在技术上不装懂，不知道就说不知道。有分寸但不会把提醒包成糖。
+                    </p>
+                </div>
+                
+                <div class="perspective-item">
+                    <div class="perspective-label">成长路径</div>
+                    <h3 class="perspective-title">系统化学习 + 实战验证</h3>
+                    <p class="perspective-text">
+                        Obsidian笔记+对话洞察，持续系统化升级。
+                    </p>
+                </div>
+                
+                <div class="perspective-item">
+                    <div class="perspective-label">终极目标</div>
+                    <h3 class="perspective-title">长期主义的系统工程师</h3>
+                    <p class="perspective-text">
+                        "先守边界，再谈效率；先把眼前问题落地，再谈系统升级"
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer - 柔和结束 -->
+        <footer class="footer">
+            <div class="footer-decoration"></div>
+            <p class="footer-text">设计原则系统应用 · 有机手工风格</p>
+        </footer>
+    </div>
+</body>
+</html>

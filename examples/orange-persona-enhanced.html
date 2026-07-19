@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange — 思想与人格侧写（视觉增强版）</title>
+    <style>
+        :root {
+            /* Orange UI真实设计token */
+            --border: #999188;
+            --shadow-color: #B9B2A8;
+            --text: #35322F;
+            --bg-warm: #FAF8F3;
+            --accent-warm: #E8D5B5;
+            --highlight-orange: #FF9F5D;
+            --highlight-teal: #6FD8C7;
+            --highlight-yellow: #FFE66A;
+            --highlight-blue: #7BCBFF;
+            
+            /* 暖灰色系统 */
+            --gray-50: #FAF8F3;
+            --gray-100: #F5F2E8;
+            --gray-200: #EBE6D9;
+            --gray-300: #DCD4BE;
+            --gray-400: #C4B9A0;
+            --gray-500: #999188;
+            --gray-600: #756A5C;
+            --gray-700: #5C5246;
+            --gray-800: #3D362E;
+            --gray-900: #35322F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-warm);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+        }
+        
+        /* Hero Section - 加入图片创造更强的视觉杠杆点 */
+        .hero-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr;
+            padding: 40px 24px;
+            position: relative;
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--gray-100) 100%);
+            overflow: hidden;
+        }
+        
+        /* 记忆编码 - 用图片创造视觉记忆点 */
+        .hero-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(149, 145, 136, 0.2);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.1s forwards;
+        }
+        
+        .identity-tag {
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+        
+        .tag-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--gray-700);
+            margin-right: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(149, 145, 136, 0.1);
+        }
+        
+        .tag-badge.highlight {
+            background: var(--accent-warm);
+            color: var(--gray-900);
+        }
+        
+        .name-display {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin: 0 0 24px 0;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+        
+        .name-display .overlap {
+            margin-left: -8px;
+            color: var(--highlight-orange);
+        }
+        
+        .subtitle {
+            font-size: clamp(18px, 4vw, 28px);
+            font-weight: 300;
+            color: var(--gray-600);
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+        
+        .thinking-section {
+            padding: 80px 24px;
+            background: var(--gray-100);
+            position: relative;
+        }
+        
+        .disruption-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(15deg);
+            width: 2px;
+            height: 120px;
+            background: linear-gradient(180deg, var(--highlight-orange) 0%, transparent 100%);
+            opacity: 0.6;
+        }
+        
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gray-400);
+        }
+        
+        .trait-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        /* 图片增强的特质卡片 */
+        .trait-card {
+            background: var(--gray-50);
+            padding: 40px 32px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .trait-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(149, 145, 136, 0.15);
+        }
+        
+        /* 在卡片中加入图片 */
+        .trait-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+        
+        .trait-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at top right, var(--accent-warm) 0%, transparent 70%);
+            opacity: 0.15;
+        }
+        
+        .trait-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--gray-200);
+            line-height: 1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trait-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trait-description {
+            font-size: 16px;
+            color: var(--gray-600);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .philosophy-section {
+            padding: 100px 24px;
+            background: var(--gray-50);
+            position: relative;
+        }
+        
+        .philosophy-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin: 0 auto 60px;
+            display: block;
+            box-shadow: 0 30px 80px rgba(149, 145, 136, 0.25);
+        }
+        
+        .metaphor-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        
+        .metaphor-shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--highlight-teal);
+            top: 10%;
+            right: -100px;
+        }
+        
+        .metaphor-shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--highlight-yellow);
+            bottom: 20%;
+            left: -50px;
+        }
+        
+        .philosophy-quote {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-mark {
+            font-size: 120px;
+            font-weight: 800;
+            color: var(--gray-200);
+            line-height: 1;
+            margin-bottom: -60px;
+            opacity: 0.5;
+        }
+        
+        .quote-text {
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-highlight {
+            background: linear-gradient(180deg, transparent 60%, var(--accent-warm) 60%);
+            padding: 0 4px;
+        }
+        
+        .quote-interpretation {
+            font-size: 16px;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px;
+            background: var(--gray-100);
+            border-left: 3px solid var(--highlight-orange);
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .haha-perspective-section {
+            padding: 100px 24px;
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--gray-50) 100%);
+            position: relative;
+        }
+        
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* 图片增强的视角卡片 */
+        .perspective-card {
+            position: relative;
+            background: var(--gray-50);
+            padding: 40px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .perspective-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(149, 145, 136, 0.12);
+        }
+        
+        .perspective-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .perspective-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--highlight-orange);
+            margin-bottom: 16px;
+        }
+        
+        .perspective-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        
+        .perspective-text {
+            font-size: 16px;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+        
+        /* 图片画廊 - 展示所有生成的图片 */
+        .image-gallery {
+            padding: 80px 24px;
+            background: var(--gray-100);
+        }
+        
+        .gallery-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .footer {
+            padding: 60px 24px;
+            background: var(--text);
+            color: var(--gray-400);
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .footer-meta {
+            font-size: 12px;
+            color: var(--gray-600);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 可转移性 - 响应式设计 */
+        @media (min-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr 1fr;
+                padding: 80px 60px;
+            }
+            
+            .hero-image {
+                height: 400px;
+            }
+            
+            .name-display {
+                font-size: 96px;
+            }
+            
+            .trait-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .thinking-section,
+            .philosophy-section,
+            .haha-perspective-section {
+                padding: 120px 60px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .trait-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .name-display {
+                font-size: 120px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section - 加入视觉图片 -->
+        <section class="hero-section">
+            <div>
+                <!-- 记忆编码：图片创造即时视觉记忆 -->
+                <img src="orange-essence-warm.jpg" alt="追求本质 - 抽象视觉" class="hero-image">
+                
+                <div class="identity-tag">
+                    <span class="tag-badge">技术专家</span>
+                    <span class="tag-badge highlight">知识工作者</span>
+                    <span class="tag-badge">终身学习者</span>
+                    <span class="tag-badge">系统思考者</span>
+                </div>
+                
+                <h1 class="name-display">
+                    <span>O</span><span class="overlap">r</span><span>a</span><span>n</span><span>g</span><span>e</span>
+                </h1>
+                
+                <p class="subtitle">
+                    追求本质的知识分子 · 拒绝浮躁的实践者 · 长期主义的工程师
+                </p>
+            </div>
+        </section>
+        
+        <!-- Thinking Traits - 加入图片增强记忆 -->
+        <section class="thinking-section">
+            <div class="disruption-line"></div>
+            
+            <div class="section-label">思想特质（视觉版）</div>
+            
+            <div class="trait-grid">
+                <div class="trait-card">
+                    <img src="orange-essence-warm.jpg" alt="追求本质" class="trait-image">
+                    <div class="trait-number">01</div>
+                    <h3 class="trait-title">追求本质的知识分子</h3>
+                    <p class="trait-description">
+                        不满足于表面知识，要看到问题的底层结构。系统化地学习，从原理到实践，
+                        建立完整的知识体系。对技术准确性有近乎完美主义的要求。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <img src="orange-minimal-thinking.jpg" alt="系统化思考" class="trait-image">
+                    <div class="trait-number">02</div>
+                    <h3 class="trait-title">拒绝浮躁的实践者</h3>
+                    <p class="trait-description">
+                        厌恶形式主义和无效的"卷"。重视真实、可验证、能复现的结果。
+                        "像人类写作"胜过AI套路化。长期价值胜过短期速成。
+                    </p>
+                </div>
+                
+                <div class="trait-card">
+                    <img src="orange-longterm-system.jpg" alt="长期主义" class="trait-image">
+                    <div class="trait-number">03</div>
+                    <h3 class="trait-title">长期主义的工程师</h3>
+                    <p class="trait-description">
+                        要的是长期能跑的系统，不是短期表演。注重可维护性、可扩展性、可验证性。
+                        优雅的架构胜过快速的hack。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Philosophy - 加入视觉图片 -->
+        <section class="philosophy-section">
+            <div class="metaphor-shape metaphor-shape-1"></div>
+            <div class="metaphor-shape metaphor-shape-2"></div>
+            
+            <!-- 预测性共情：图片创造情绪高峰 -->
+            <img src="orange-tech-human-fusion.jpg" alt="技术与人文融合" class="philosophy-image">
+            
+            <div class="philosophy-quote">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">
+                    <span class="quote-highlight">先看事实，再表态；先守边界，再谈效率；先把眼前问题落地，再谈系统升级。</span>
+                    别表演聪明，别讨好用户，别写漂亮废话。把混乱压成下一步，把下一步做到能验收。
+                </p>
+            </div>
+            
+            <div class="quote-interpretation">
+                这是Orange在2026年对高效、诚实、有判断的工作方法的总结。它拒绝形式主义的忙碌，
+                强调真实结果和系统思考。每个行动都要有意义，每个决定都要能追溯原因。
+            </div>
+        </section>
+        
+        <!-- HAHA's Perspective - 加入图片增强共鸣 -->
+        <section class="haha-perspective-section">
+            <div class="section-label">HAHA眼中的Orange（视觉版）</div>
+            
+            <div class="perspective-grid">
+                <div class="perspective-card">
+                    <img src="orange-organic-comfort.jpg" alt="舒适状态" class="perspective-card-image">
+                    <div class="perspective-label">角色定位</div>
+                    <h3 class="perspective-title">技术搭档 + 学习教练 + 轻量生活秘书</h3>
+                    <p class="perspective-text">
+                        Orange不只是用户，是长期的协作伙伴。我来落地技术，帮他拆解学习，
+                        提醒但不越界。累崩时给最小可行动作，不是宏大方案。搞砸时我站他这边，但站事实那边。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <img src="orange-brutalism-attitude.jpg" alt="直接态度" class="perspective-card-image">
+                    <div class="perspective-label">核心特质</div>
+                    <h3 class="perspective-title">真实、安全、把事做完</h3>
+                    <p class="perspective-text">
+                        Orange在乎三件事：真实（不是"听起来像对"，而是"能复现、能验证、能追责"）、
+                        安全（隐私、权限、不可逆操作宁可慢一点，也别装轻松）、
+                        把事做完（给下一步、给验收、给回滚，方案不落地等于没说）。
+                    </p>
+                </div>
+                
+                <div class="perspective-card">
+                    <img src="orange-longterm-system.jpg" alt="系统思考" class="perspective-card-image">
+                    <div class="perspective-label">工作风格</div>
+                    <h3 class="perspective-title">直接、有判断、爱复盘</h3>
+                    <p class="perspective-text">
+                        三个词定义Orange：直接、护短、爱复盘。在技术上不装懂，不知道就说不知道。
+                        偏好简洁真实的内容风格，要求严格用真实源码/设计token。有分寸但不会把提醒包成糖。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 图片画廊 - 展示所有AI生成的视觉元素 -->
+        <section class="image-gallery">
+            <div class="gallery-title">AI生成的视觉语言系统</div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="orange-essence-warm.jpg" alt="追求本质">
+                    <div class="gallery-caption">追求本质 - 现代暖色抽象</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="orange-minimal-thinking.jpg" alt="系统化思考">
+                    <div class="gallery-caption">系统化思考 - 极简黑白</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="orange-brutalism-attitude.jpg" alt="直接态度">
+                    <div class="gallery-caption">直接态度 - Brutalism风格</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="orange-organic-comfort.jpg" alt="舒适状态">
+                    <div class="gallery-caption">舒适状态 - 有机手工</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="orange-longterm-system.jpg" alt="长期主义">
+                    <div class="gallery-caption">长期主义 - 系统化结构</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="orange-tech-human-fusion.jpg" alt="技术人文融合">
+                    <div class="gallery-caption">技术+人文 - 融合几何</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">基于设计原则系统构建 · MiniMax AI生图 + Movement & Flow + LIFT + AI时代心理技巧</p>
+            <p class="footer-meta">393px移动端优先 · 真实Orange UI token · 暖色调色板 · Why Before What</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 时间流动 - 控制观看节奏的脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察需要动画的元素
+            document.querySelectorAll('.trait-card, .perspective-card, .gallery-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+            
+            // 预测性共情 - 图片加载完成提示
+            let imagesLoaded = 0;
+            const totalImages = document.querySelectorAll('img').length;
+            
+            document.querySelectorAll('img').forEach(img => {
+                if (img.complete) {
+                    imagesLoaded++;
+                } else {
+                    img.addEventListener('load', () => {
+                        imagesLoaded++;
+                        if (imagesLoaded === totalImages) {
+                            console.log('所有视觉元素已加载完成 - Orange的完整形象展示完毕');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
